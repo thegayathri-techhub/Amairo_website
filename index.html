@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amairo | Everything you need, one amairo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8A2BE2; /* Bright purple */
+            --secondary: #00D2B8; /* Teal green */
+            --accent: #FF6B8B; /* Pink */
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --gradient: linear-gradient(135deg, #8A2BE2 0%, #00D2B8 100%);
+            --gradient-2: linear-gradient(135deg, #8A2BE2 0%, #FF6B8B 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 210, 184, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 107, 139, 0.05) 0%, transparent 50%);
+        }
+        
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        /* Logo Image Styling */
+.logo-img-container {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--gradient);
+    padding: 3px;
+}
+
+.logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    background: white;
+}
+
+/* Optional: If you want to remove the old logo-circle */
+.logo-circle {
+    display: none;
+}
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .logo-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+        
+        .tagline {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: -5px;
+            font-weight: 500;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            transition: width 0.3s;
+            border-radius: 3px;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(138, 43, 226, 0.2);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 5% 80px;
+            position: relative;
+        }
+        
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .mission-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(138, 43, 226, 0.1);
+            padding: 10px 20px;
+            border-radius: 30px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .mission-badge i {
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(138, 43, 226, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--primary);
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .hero-visual {
+            flex: 1;
+            position: relative;
+            height: 500px;
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .element-1 {
+            top: 10%;
+            left: 10%;
+            width: 150px;
+            animation-delay: 0s;
+            border-top: 5px solid var(--primary);
+        }
+        
+        .element-2 {
+            top: 50%;
+            left: 35%;
+            width: 180px;
+            animation-delay: 2s;
+            border-top: 5px solid var(--accent);
+        }
+        
+        .element-3 {
+            bottom: 15%;
+            right: 15%;
+            width: 140px;
+            animation-delay: 4s;
+            border-top: 5px solid var(--secondary);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Services Section - All in One Row */
+        .services {
+            padding: 100px 5%;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .services-row {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .service-card {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .service-icon {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .service-content {
+            padding: 2rem;
+        }
+        
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            text-align: center;
+        }
+        
+        .service-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        
+        .service-features li {
+            padding: 8px 0;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .service-features li i {
+            color: var(--primary);
+        }
+        
+        /* About Company & Founders Section */
+        .about-section {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, #f8f9fa 0%, #eef2ff 100%);
+        }
+        
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .company-story {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+        
+        .company-story h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .company-story p {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        
+        /* Founders Container - All 2 in same horizontal line */
+        .founders-container {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .founder-profile {
+            flex: 1;
+            max-width: 400px;
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .founder-profile:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .founder-image {
+            margin-bottom: 1.5rem;
+        }
+        
+        .avatar-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            margin: 0 auto;
+        }
+        
+        .founder-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .founder-role {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .founder-desc {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .social-links a:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(138, 43, 226, 0.2);
+        }
+        
+        /* Service Details Modal - FIXED */
+        .service-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 25px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlide 0.5s ease;
+        }
+        
+        @keyframes modalSlide {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-header {
+            padding: 2rem 2rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f0f4ff;
+        }
+        
+        .modal-header h2 {
+            font-size: 2rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .close-modal:hover {
+            color: var(--primary);
+            background: #f0f4ff;
+        }
+        
+        .modal-body {
+            padding: 2rem;
+        }
+        
+        .service-detail-content {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .service-detail-content {
+                flex-direction: column;
+            }
+        }
+        
+        .service-visual {
+            flex: 1;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .service-visual i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .service-visual h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .service-visual p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-download-btn {
+            background: var(--gradient);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+        
+        .modal-download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(138, 43, 226, 0.2);
+        }
+        
+        .service-info {
+            flex: 2;
+        }
+        
+        .service-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .service-features {
+            list-style: none;
+        }
+        
+        .service-features li {
+            padding: 10px 0;
+            color: #666;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            border-bottom: 1px solid #f0f4ff;
+        }
+        
+        .service-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .service-features li i {
+            color: var(--primary);
+            margin-top: 3px;
+        }
+        
+        .workflow-steps {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .workflow-steps {
+                flex-direction: column;
+            }
+        }
+        
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+        }
+        
+        /* Download Apps Section */
+        .download-section {
+            padding: 100px 5%;
+            background: var(--light);
+            text-align: center;
+        }
+        
+        .download-cards {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .download-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            width: 300px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .download-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .download-card i {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .download-btn {
+            background: var(--gradient);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(138, 43, 226, 0.2);
+        }
+        
+        /* Stats Section - UPDATED FOR PRE-LAUNCH */
+        /* Stats Section - UPDATED FOR BETTER VISIBILITY */
+.stats {
+    padding: 100px 5%;
+    background: var(--gradient);
+    position: relative;
+    overflow: hidden;
+}
+
+.stats::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 400px;
+    height: 400px;
+    background: rgba(0,0,0,0.2); /* Darker overlay for better contrast */
+    border-radius: 50%;
+}
+
+.stats .section-title {
+    color: white; /* White text for better contrast */
+    -webkit-text-fill-color: white; /* Override gradient text */
+    background: none;
+    margin-bottom: 3rem;
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    position: relative;
+    z-index: 1;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 2rem;
+    min-width: 200px;
+    background: rgba(255, 255, 255, 0.1); /* Semi-transparent background */
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: white; /* White numbers */
+}
+
+.stat-card p {
+    color: white; /* White text */
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+      
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 5% 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .app-downloads {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .download-btn-footer {
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+            transition: background 0.3s;
+        }
+        
+        .download-btn-footer:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .services-row {
+                justify-content: center;
+            }
+            
+            .service-card {
+                min-width: 220px;
+            }
+            
+            .founders-container {
+                gap: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 100px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-btns {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .hero-visual {
+                margin-top: 3rem;
+                height: 300px;
+            }
+            
+            .services-row {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .service-card {
+                max-width: 100%;
+                width: 100%;
+            }
+            
+            .download-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .download-card {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .founders-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .founder-profile {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+    
+    <!-- Navigation -->
+    <!-- Navigation -->
+<nav class="navbar">
+    <div class="logo">
+        <!-- Add your logo here -->
+        <div class="logo-img-container">
+            <img src="logo.png" alt="Amairo Logo" class="logo-img">
+        </div>
+        <div>
+            <div>Amairo</div>
+            <div class="tagline">Everything you need, one amairo</div>
+        </div>
+    </div>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About Us</a>
+        <a href="#download">Join Waitlist</a>
+        <a href="#stats">Pre-Launch Stats</a>
+        <a href="#contact">Contact</a>
+    </div>
+    <button class="nav-btn" onclick="scrollToSection('download')">Join Waitlist</button>
+</nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="mission-badge">
+                <i class="fas fa-bolt"></i>
+                <span><strong>Our Mission:</strong> Delivery within 3 hours guaranteed</span>
+            </div>
+            <h1>Multi-Role Smart Delivery Ecosystem</h1>
+            <p>Amairo connects customers, vendors, and riders in a seamless platform where real-time inventory meets intelligent delivery. Fresh products, efficient routes, happy communities. Our mission is to deliver the products within 3 hours, connecting everyone through innovation and efficiency.</p>
+            <div class="hero-btns">
+                <a href="#services" class="btn-primary">
+                    <i class="fas fa-play-circle"></i> Explore Services
+                </a>
+                <a href="#download" class="btn-secondary">Join Waitlist</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-elements">
+                <div class="floating-element element-1">
+                    <i class="fas fa-sync-alt fa-2x mb-2" style="color: #8A2BE2;"></i>
+                    <h4>Real-Time Stock</h4>
+                    <p>Updated by vendors daily</p>
+                </div>
+                <div class="floating-element element-2">
+                    <i class="fas fa-shield-alt fa-2x mb-2" style="color: #FF6B8B;"></i>
+                    <h4>Quality Control</h4>
+                    <p>Admin verified products</p>
+                </div>
+                <div class="floating-element element-3">
+                    <i class="fas fa-route fa-2x mb-2" style="color: #00D2B8;"></i>
+                    <h4>Smart Routing</h4>
+                    <p>GPS optimized deliveries</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Section - All 4 in One Row -->
+    <section id="services" class="services">
+        <h2 class="section-title">Our Complete Ecosystem</h2>
+        <p class="section-subtitle">Explore our integrated platform launching July 2026</p>
+        
+        <div class="services-row">
+            <!-- Customer App Service -->
+            <div class="service-card" data-service="customer">
+                <div class="service-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Customer App</h3>
+                    <p>Shop from local vendors with real-time availability and live tracking.</p>
+                    <button class="btn-secondary" onclick="openServiceModal('customer')">Explore Details</button>
+                </div>
+            </div>
+            
+            <!-- Vendor App Service -->
+            <div class="service-card" data-service="vendor">
+                <div class="service-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Vendor App</h3>
+                    <p>Manage inventory, orders, and grow your local business digitally.</p>
+                    <button class="btn-secondary" onclick="openServiceModal('vendor')">Explore Details</button>
+                </div>
+            </div>
+            
+            <!-- Rider App Service -->
+            <div class="service-card" data-service="rider">
+                <div class="service-icon">
+                    <i class="fas fa-motorcycle"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Rider App</h3>
+                    <p>Efficient delivery with GPS navigation and transparent earnings.</p>
+                    <button class="btn-secondary" onclick="openServiceModal('rider')">Explore Details</button>
+                </div>
+            </div>
+            
+            <!-- Admin App Service -->
+            <div class="service-card" data-service="admin">
+                <div class="service-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Admin Dashboard</h3>
+                    <p>Complete platform management with quality control and analytics.</p>
+                    <button class="btn-secondary" onclick="openServiceModal('admin')">Explore Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Service Details Modals -->
+    <!-- Customer Modal -->
+    <div id="customerModal" class="service-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-shopping-cart"></i> Customer Application</h2>
+                <button class="close-modal" onclick="closeModal('customer')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="service-detail-content">
+                    <div class="service-visual">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Shop Smart, Live Fresh</h3>
+                        <p>Access real-time inventory from local vendors</p>
+                        <a href="#download" class="modal-download-btn">
+                            <i class="fas fa-user-plus"></i> Join Waitlist
+                        </a>
+                    </div>
+                    <div class="service-info">
+                        <h3>Key Features</h3>
+                        <ul class="service-features">
+                            <li><i class="fas fa-bell"></i> <strong>Real-Time Notifications:</strong> Get instant updates on order status</li>
+                            <li><i class="fas fa-map-marker-alt"></i> <strong>Live Tracking:</strong> Watch your order journey in real-time</li>
+                            <li><i class="fas fa-star"></i> <strong>Ratings & Reviews:</strong> Share feedback for vendors and riders</li>
+                            <li><i class="fas fa-history"></i> <strong>Order History:</strong> Track all your past purchases</li>
+                            <li><i class="fas fa-wallet"></i> <strong>Multiple Payments:</strong> UPI, Cards, Cash, Wallet</li>
+                            <li><i class="fas fa-clock"></i> <strong>3-Hour Delivery:</strong> Guaranteed delivery within 3 hours</li>
+                        </ul>
+                        
+                        <h3 style="margin-top: 2rem;">How It Works</h3>
+                        <div class="workflow-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <h4>Browse</h4>
+                                <p>View real-time available products from nearby vendors</p>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <h4>Order</h4>
+                                <p>Select items, choose delivery slot, and make payment</p>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <h4>Track</h4>
+                                <p>Live tracking from vendor preparation to delivery</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Vendor Modal -->
+    <div id="vendorModal" class="service-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-store"></i> Vendor Platform</h2>
+                <button class="close-modal" onclick="closeModal('vendor')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="service-detail-content">
+                    <div class="service-visual">
+                        <i class="fas fa-store"></i>
+                        <h3>Grow Your Business</h3>
+                        <p>Digital transformation for local shops</p>
+                        <a href="#download" class="modal-download-btn">
+                            <i class="fas fa-store"></i> Register Business
+                        </a>
+                    </div>
+                    <div class="service-info">
+                        <h3>Key Features</h3>
+                        <ul class="service-features">
+                            <li><i class="fas fa-sync"></i> <strong>Daily Stock Updates:</strong> Update inventory by vendors daily</li>
+                            <li><i class="fas fa-camera"></i> <strong>Product Photos:</strong> Upload with admin quality control</li>
+                            <li><i class="fas fa-chart-bar"></i> <strong>Sales Analytics:</strong> Daily/Weekly performance reports</li>
+                            <li><i class="fas fa-bell"></i> <strong>Order Alerts:</strong> Instant notifications for new orders</li>
+                            <li><i class="fas fa-rupee-sign"></i> <strong>Payment Tracking:</strong> Real-time earnings dashboard</li>
+                            <li><i class="fas fa-users"></i> <strong>Customer Insights:</strong> Understand customer preferences</li>
+                        </ul>
+                        
+                        <h3 style="margin-top: 2rem;">Daily Workflow</h3>
+                        <div class="workflow-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <h4>Stock Update</h4>
+                                <p>Morning inventory update via mobile app</p>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <h4>Receive Orders</h4>
+                                <p>Accept/reject incoming customer orders</p>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <h4>Prepare & Handover</h4>
+                                <p>Pack orders and handover to assigned rider</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Rider Modal -->
+    <div id="riderModal" class="service-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-motorcycle"></i> Rider Network</h2>
+                <button class="close-modal" onclick="closeModal('rider')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="service-detail-content">
+                    <div class="service-visual">
+                        <i class="fas fa-motorcycle"></i>
+                        <h3>Earn Smart, Deliver Fast</h3>
+                        <p>Optimized deliveries with fair earnings</p>
+                        <a href="#download" class="modal-download-btn">
+                            <i class="fas fa-motorcycle"></i> Apply Now
+                        </a>
+                    </div>
+                    <div class="service-info">
+                        <h3>Key Features</h3>
+                        <ul class="service-features">
+                            <li><i class="fas fa-map-marked-alt"></i> <strong>GPS Navigation:</strong> Optimized routes for multiple deliveries</li>
+                            <li><i class="fas fa-bolt"></i> <strong>EV Support:</strong> Electric charging cost calculation</li>
+                            <li><i class="fas fa-wallet"></i> <strong>Transparent Earnings:</strong> Clear breakdown of delivery charges</li>
+                            <li><i class="fas fa-shield-alt"></i> <strong>Verified Network:</strong> Driving license & vehicle verification</li>
+                            <li><i class="fas fa-chart-line"></i> <strong>Performance Metrics:</strong> Track your delivery stats</li>
+                            <li><i class="fas fa-clock"></i> <strong>Flexible Schedule:</strong> Choose your working hours</li>
+                        </ul>
+                        
+                        <h3 style="margin-top: 2rem;">Delivery Process</h3>
+                        <div class="workflow-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <h4>Get Assigned</h4>
+                                <p>Receive delivery assignment with pickup/drop locations</p>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <h4>Pickup</h4>
+                                <p>Navigate to vendor, collect order, verify items</p>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <h4>Deliver</h4>
+                                <p>Navigate to customer, deliver, collect payment if COD</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Modal -->
+    <div id="adminModal" class="service-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-chart-line"></i> Admin Dashboard</h2>
+                <button class="close-modal" onclick="closeModal('admin')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="service-detail-content">
+                    <div class="service-visual">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Complete Control</h3>
+                        <p>Manage the entire ecosystem</p>
+                        <a href="#contact" class="modal-download-btn" style="background: #666; color: white;">
+                            <i class="fas fa-envelope"></i> Contact for Access
+                        </a>
+                    </div>
+                    <div class="service-info">
+                        <h3>Key Features</h3>
+                        <ul class="service-features">
+                            <li><i class="fas fa-user-check"></i> <strong>User Management:</strong> Approve/reject vendors & riders</li>
+                            <li><i class="fas fa-edit"></i> <strong>Content Control:</strong> Edit product photos & descriptions</li>
+                            <li><i class="fas fa-exclamation-triangle"></i> <strong>Issue Resolution:</strong> Handle complaints & disputes</li>
+                            <li><i class="fas fa-chart-pie"></i> <strong>Analytics Dashboard:</strong> Platform performance metrics</li>
+                            <li><i class="fas fa-cog"></i> <strong>System Settings:</strong> Configure delivery charges, zones, etc.</li>
+                            <li><i class="fas fa-shield-alt"></i> <strong>Quality Control:</strong> Monitor and maintain service quality</li>
+                        </ul>
+                        
+                        <h3 style="margin-top: 2rem;">Quality Control Workflow</h3>
+                        <div class="workflow-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <h4>Review Uploads</h4>
+                                <p>Check vendor-uploaded product photos</p>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <h4>Quality Check</h4>
+                                <p>Replace incorrect or low-quality images</p>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <h4>Approve & Publish</h4>
+                                <p>Make products visible to customers</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- About Company & Founders Section -->
+<section id="about" class="about-section">
+    <div class="about-content">
+        <div class="company-story">
+            <h2>About Amairo</h2>
+            <p><strong>Registered: December 2025 | Launching: July 2026</strong></p>
+            <p>Amairo was born from a simple observation: local businesses struggle with inventory management while customers crave fresh, locally-sourced products delivered quickly.</p>
+            <p>Our mission is to bridge this gap by creating an integrated ecosystem that benefits everyone - customers get fresh products within 3 hours, vendors reduce waste and increase sales, and riders earn fair wages through efficient deliveries.</p>
+            <p>Currently in development phase, we're building the future of delivery that will launch in July 2026.</p>
+        </div>
+        
+        <h2 class="section-title">Meet Our Leadership</h2>
+        
+        <!-- Founders Container - All 2 in same horizontal line -->
+        <div class="founders-container">
+            <!-- Founder 1 -->
+            <div class="founder-profile">
+                <div class="founder-image">
+                    <div class="avatar-circle" style="background: linear-gradient(135deg, #8A2BE2 0%, #00D2B8 100%);">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                </div>
+                <div class="founder-info">
+                    <h3>Roshan</h3>
+                    <p class="founder-role">Founder & CEO</p>
+                    <p class="founder-desc">driven by a clear vision to transform logistics through innovation and efficiency. With a strong commitment to learning and execution, he leads the organization with a forward-thinking and hands-on approach</p>
+                    <div class="social-links">
+                        <a href="https://linkedin.com" target="_blank" onclick="openSocial('linkedin')"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://instagram.com" target="_blank" onclick="openSocial('instagram')"><i class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com" target="_blank" onclick="openSocial('twitter')"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Founder 2 -->
+            <div class="founder-profile">
+                <div class="founder-image">
+                    <div class="avatar-circle" style="background: linear-gradient(135deg, #8A2BE2 0%, #FF6B8B 100%);">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                </div>
+                <div class="founder-info">
+                    <h3>Shankar</h3>
+                    <p class="founder-role">Co-Founder & CEO</p>
+                    <p class="founder-desc">My career is marked by designing and implementing tailored training programs that 
+            resulted in measurable improvements in team dynamics, communication, and leadership 
+            skills. I have successfully led cross-functional training initiatives that achieved 
+            a 30% increase in employee engagement scores while mentoring emerging trainers 
+            to enhance their facilitation capabilities.</p>
+                    <div class="social-links">
+                        <a href="https://linkedin.com" target="_blank" onclick="openSocial('linkedin')"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com" target="_blank" onclick="openSocial('github')"><i class="fab fa-github"></i></a>
+                        <a href="https://twitter.com" target="_blank" onclick="openSocial('twitter')"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Download Apps Section -->
+    <section id="download" class="download-section">
+        <h2 class="section-title">Join Waitlist</h2>
+        <p style="text-align: center; max-width: 600px; margin: 0 auto; color: #666; font-size: 1.1rem;">
+            Be the first to experience Amairo when we launch in July 2026
+        </p>
+        
+        <div class="download-cards">
+            <div class="download-card">
+                <i class="fas fa-shopping-cart"></i>
+                <h3>Customer Waitlist</h3>
+                <p>Join waitlist for early access and exclusive launch offers</p>
+                <a href="#" class="download-btn" onclick="joinWaitlist('customer')">
+                    <i class="fas fa-user-plus"></i> Join Waitlist
+                </a>
+            </div>
+            
+            <div class="download-card">
+                <i class="fas fa-store"></i>
+                <h3>Vendor Registration</h3>
+                <p>Register your business for early onboarding benefits</p>
+                <a href="#" class="download-btn" onclick="joinWaitlist('vendor')">
+                    <i class="fas fa-store"></i> Register Business
+                </a>
+            </div>
+            
+            <div class="download-card">
+                <i class="fas fa-motorcycle"></i>
+                <h3>Rider Application</h3>
+                <p>Apply to become a verified rider with priority onboarding</p>
+                <a href="#" class="download-btn" onclick="joinWaitlist('rider')">
+                    <i class="fas fa-motorcycle"></i> Apply Now
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Statistics Section - UPDATED FOR PRE-LAUNCH -->
+    <section id="stats" class="stats">
+        <h2 class="section-title">Pre-Launch Statistics</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="waitlistCount">0</div>
+                <p>Waitlist Signups</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="vendorPreCount">0</div>
+                <p>Pre-Registered Vendors</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="riderPreCount">0</div>
+                <p>Rider Applications</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="daysToLaunch">0</div>
+                <p>Days to Launch</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Amairo</h3>
+                <p>Everything you need, one amairo. Connecting local businesses with customers through innovative technology and efficient delivery solutions.</p>
+                <div class="app-downloads">
+                    <a href="#download" class="download-btn-footer">
+                        <i class="fas fa-user-plus"></i> Customer Waitlist
+                    </a>
+                    <a href="#download" class="download-btn-footer">
+                        <i class="fas fa-store"></i> Vendor Registration
+                    </a>
+                    <a href="#download" class="download-btn-footer">
+                        <i class="fas fa-motorcycle"></i> Rider Application
+                    </a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#download">Join Waitlist</a></li>
+                    <li><a href="#stats">Pre-Launch Stats</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> Bangalore, India</li>
+                    <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                    <li><i class="fas fa-envelope"></i> info@amairo.com</li>
+                    <li><i class="fas fa-building"></i> Launching July 2026</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025-2026 Amairo. All rights reserved. | Company registered December 2025 | Launching July 2026</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Service Modals - FIXED
+        function openServiceModal(service) {
+            const modal = document.getElementById(service + 'Modal');
+            if (modal) {
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        function closeModal(service) {
+            const modal = document.getElementById(service + 'Modal');
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+        
+        // Scroll to section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+        
+        // Social media links
+        function openSocial(platform) {
+            const urls = {
+                linkedin: 'https://linkedin.com',
+                instagram: 'https://instagram.com',
+                twitter: 'https://twitter.com',
+                github: 'https://github.com'
+            };
+            window.open(urls[platform], '_blank');
+        }
+        
+        // Join waitlist function
+        function joinWaitlist(type) {
+            const types = {
+                customer: 'Customer',
+                vendor: 'Vendor', 
+                rider: 'Rider'
+            };
+            alert(`Thank you for joining the ${types[type]} waitlist! We'll notify you when Amairo launches in July 2026.`);
+            updateWaitlistCount();
+        }
+        
+        // Update pre-launch statistics
+        function updateWaitlistCount() {
+            const waitlistElement = document.getElementById('waitlistCount');
+            const currentCount = parseInt(waitlistElement.textContent) || 0;
+            waitlistElement.textContent = currentCount + 1;
+        }
+        
+        // Animated Statistics Counter for pre-launch
+        function animateCounter(id, start, end, duration) {
+            let obj = document.getElementById(id);
+            let startTime = null;
+            
+            function animation(currentTime) {
+                if (startTime === null) startTime = currentTime;
+                let timeElapsed = currentTime - startTime;
+                let progress = Math.min(timeElapsed / duration, 1);
+                
+                let value = Math.floor(progress * (end - start) + start);
+                obj.textContent = value;
+                
+                if (progress < 1) {
+                    requestAnimationFrame(animation);
+                }
+            }
+            
+            requestAnimationFrame(animation);
+        }
+        
+        // Calculate days to launch
+        function calculateDaysToLaunch() {
+            const launchDate = new Date('July 1, 2026');
+            const today = new Date();
+            const difference = launchDate.getTime() - today.getTime();
+            const days = Math.ceil(difference / (1000 * 3600 * 24));
+            return days > 0 ? days : 0;
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.service-modal');
+            modals.forEach(modal => {
+                if (event.target == modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modals = document.querySelectorAll('.service-modal');
+                modals.forEach(modal => {
+                    if (modal.style.display === 'flex') {
+                        modal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            }
+        });
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Animate pre-launch counters after delay
+            setTimeout(() => {
+                animateCounter('waitlistCount', 0, 850, 2000);
+                animateCounter('vendorPreCount', 0, 120, 2000);
+                animateCounter('riderPreCount', 0, 280, 2000);
+                
+                // Set days to launch
+                const days = calculateDaysToLaunch();
+                document.getElementById('daysToLaunch').textContent = days;
+            }, 1000);
+            
+            // Service card click handlers (click anywhere on card)
+            document.querySelectorAll('.service-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    // Don't trigger if clicking the button (button has its own handler)
+                    if (!e.target.closest('.btn-secondary')) {
+                        const service = this.getAttribute('data-service');
+                        openServiceModal(service);
+                    }
+                });
+            });
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+                } else {
+                    navbar.style.boxShadow = '0 5px 20px rgba(0,0,0,0.05)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
